@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f9f9f9;
+}
+
+/*グリッドコンテナの設定*/
+.container {
+  display: grid;
+  /* 縦の構成*/
+  grid-template-rows: 56px calc(100vh - 56px);
+  /* 横の構成*/
+  grid-template-columns: 240px 1fr;
+  
+  /* エリアの配置設計図 */
+  grid-template-areas:
+    "header  header"
+    "sidebar main";
+}
+
+/*各エリアの名前定義と装飾*/
+.header-area {
+  grid-area: header;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.sidebar-area {
+  grid-area: sidebar; /* エリア名を紐付け */
+  background-color: #ffffff;
+  padding: 12px;
+}
+
+.sidebar-area ul {
+  list-style: none;
+}
+
+.sidebar-area li {
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sidebar-area li:hover {
+  background-color: #f2f2f2;
+}
+
+.main-area {
+  grid-area: main; /* エリア名を紐付け */
+  padding: 24px;
+  overflow-y: auto; /* コンテンツが多い場合はスクロール可能にする */
+}
+
+/*Flexboxを使ったところ */
+.video-grid {
+  display: flex;
+  flex-wrap: wrap; /* 横並びにして、溢れたら折り返す */
+  gap: 16px;       /* 動画カード同士の間隔 */
+}
+
+.video-card {
+  flex: 1 1 calc(33.333% - 16px); /* 1行に3本並ぶように計算（画面幅に応じて可変） */
+  min-width: 250px;              /* カードが小さくなりすぎないように制限 */
+  height: 200px;
+  background-color: #e5e5e5;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #555;
+}

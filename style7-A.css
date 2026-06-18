@@ -1,0 +1,61 @@
+/* 全体のリセットと背景色設定 */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* メインコンテナ */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card-list {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+/* タイトル部分 (ブロック要素) */
+.title {
+    display: block;
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #dcdde1;
+}
+
+/* キャラクターカード (インラインブロック要素) */
+.card {
+    display: inline-block; /* 横並びにするための主役プロパティ */
+    width: 300px;
+    background-color: #ffffff;
+    margin-right: 15px; /* カード同士の隙間 */
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* 軽い影をつけて立体感を出す */
+    vertical-align: top; /* 上端で揃える */
+    box-sizing: border-box;
+}
+
+/* 名前テキスト */
+.name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0;
+}
+
+/* キャラクター画像 */
+.character-image {
+    width: 100%;          /* カード幅いっぱい */
+    height: 200px;        /* 高さ固定 */
+    object-fit: cover;    /* はみ出た部分を切り抜いて表示 */
+    border-radius: 8px;   /* 角を丸くする */
+    margin-bottom: 10px;  /* 名前との間隔 */
+}
